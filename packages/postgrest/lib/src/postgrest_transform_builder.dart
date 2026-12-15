@@ -195,7 +195,10 @@ class PostgrestTransformBuilder<T> extends PostgrestBuilder<T> {
     String? referencedTable,
   }) {
     checkPostgrestRange(from, to);
-    return window(from, to - from + 1, referencedTable: referencedTable);
+    if (referencedTable != null) {
+      return window(from, to - from, referencedTable: referencedTable);
+    }
+    return window(from, to - from + 1);
   }
 
   /// Skips [offset] rows and limits the result to the [count] rows after
